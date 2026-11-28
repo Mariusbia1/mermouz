@@ -8,6 +8,7 @@
   --line: rgba(232, 237, 242, 0.1);
   --blue: #6b9dcf;
   --blue2: #4a7ab5;
+  --accent: #c8f169;
   --white: #e8edf2;
 }
 
@@ -6378,6 +6379,7 @@ textarea {
   --line: rgba(23, 48, 69, 0.14);
   --blue: #3e78b5;
   --blue2: #285d94;
+  --accent: #4d7c0f;
   --white: #142230;
 }
 
@@ -8943,4 +8945,40 @@ textarea {
 :root[data-theme="light"] .projects-page .project-category {
   background: rgba(255, 255, 255, 0.85);
   color: #2c3e4e;
+}
+
+/* =========================================================
+   Couleur d'accent signature (#c8f169 sombre / #4d7c0f clair)
+   ========================================================= */
+.brand em,
+.neo-copy h1 em,
+.growth-line em,
+.page-head h1 em,
+.about-story h1 em,
+.career-hero-copy h1 em,
+.privacy-head h1 em,
+.testimonials-head h2 em,
+.hs-head h2 em,
+.hs-about h2 em,
+.hs-cta h2 em {
+  color: var(--accent) !important;
+}
+.neo-badge strong {
+  color: var(--accent);
+}
+.site-nav nav a.active::after {
+  background: var(--accent);
+}
+.testimonials-marquee .testimonial-card:hover,
+.testimonials-marquee .testimonial-card:focus-within {
+  border-color: var(--accent);
+}
+.hs-service:hover,
+.hs-work:hover,
+.projects-page .project-card:hover {
+  border-color: var(--accent);
+}
+.hs-service:hover .hs-service-more,
+.hs-work:hover h3 svg {
+  color: var(--accent);
 }
