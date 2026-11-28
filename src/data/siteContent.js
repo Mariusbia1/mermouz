@@ -14,13 +14,13 @@ export const defaultSiteContent = {
     whatsapp: "https://wa.me/2290100000000",
   },
   home: {
-    titleLine1: "Je crée des sites web",
-    titleLine2: "qui attirent vos clients",
-    titleLine3: "et font grandir",
-    titleAccent: "votre activité.",
-    lead: "Vous avez une entreprise ou une idée. Je construis le site qui la rend visible, crédible et accessible à vos futurs clients.",
+    titleLine1: "Un site clair,",
+    titleLine2: "rapide et conçu pour",
+    titleLine3: "attirer",
+    titleAccent: "vos futurs clients.",
+    lead: "Chaque jour sans présence en ligne solide, ce sont des opportunités qui vous échappent.",
     description:
-      "Que votre objectif soit de vendre en ligne, recevoir plus de demandes ou présenter vos services, je crée une solution moderne et simple à utiliser. Vous gérez votre métier. Je m’occupe de votre présence sur le web.",
+      "Je conçois des sites web, boutiques et applications modernes, pensés pour inspirer confiance dès les premières secondes et transformer vos visiteurs en demandes concrètes.",
     featuredServices: [],
     stats: [
       {

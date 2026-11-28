@@ -456,7 +456,20 @@ export async function getSiteContent() {
           : stored.profile?.photoUrl || defaultSiteContent.profile.photoUrl,
     },
     social: { ...defaultSiteContent.social, ...stored.social },
-    home: { ...defaultSiteContent.home, ...stored.home },
+    home: {
+      ...defaultSiteContent.home,
+      ...stored.home,
+      ...(stored.home?.titleLine1 === "Je crée des sites web"
+        ? {
+            titleLine1: defaultSiteContent.home.titleLine1,
+            titleLine2: defaultSiteContent.home.titleLine2,
+            titleLine3: defaultSiteContent.home.titleLine3,
+            titleAccent: defaultSiteContent.home.titleAccent,
+            lead: defaultSiteContent.home.lead,
+            description: defaultSiteContent.home.description,
+          }
+        : {}),
+    },
     about: { ...defaultSiteContent.about, ...storedAbout },
     cv: {
       ...defaultSiteContent.cv,
