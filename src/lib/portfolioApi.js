@@ -459,7 +459,8 @@ export async function getSiteContent() {
     home: {
       ...defaultSiteContent.home,
       ...stored.home,
-      ...(stored.home?.titleLine1 === "Je crée des sites web"
+      ...(stored.home?.titleLine1 === "Je crée des sites web" ||
+      stored.home?.titleLine2 === "rapide et conçu pour"
         ? {
             titleLine1: defaultSiteContent.home.titleLine1,
             titleLine2: defaultSiteContent.home.titleLine2,

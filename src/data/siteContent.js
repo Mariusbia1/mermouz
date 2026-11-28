@@ -15,8 +15,8 @@ export const defaultSiteContent = {
   },
   home: {
     titleLine1: "Un site clair,",
-    titleLine2: "rapide et conçu pour",
-    titleLine3: "attirer",
+    titleLine2: "rapide et conçu",
+    titleLine3: "pour attirer",
     titleAccent: "vos futurs clients.",
     lead: "Chaque jour sans présence en ligne solide, ce sont des opportunités qui vous échappent.",
     description:
