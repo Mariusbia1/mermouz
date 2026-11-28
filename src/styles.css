@@ -8982,3 +8982,76 @@ textarea {
 .hs-work:hover h3 svg {
   color: var(--accent);
 }
+
+/* Boutons principaux & CTA en orange vibrant */
+.neo-primary {
+  background: linear-gradient(115deg, #fb923c, #f97316 55%, #ea580c);
+  color: #0b0f14;
+  box-shadow: 0 16px 44px rgba(249, 115, 22, 0.34);
+}
+.neo-primary:hover {
+  box-shadow: 0 22px 58px rgba(249, 115, 22, 0.5);
+}
+.nav-contact {
+  border-color: rgba(249, 115, 22, 0.45);
+  background: linear-gradient(115deg, rgba(249, 115, 22, 0.16), rgba(234, 88, 12, 0.08));
+}
+.nav-contact:hover {
+  background: linear-gradient(115deg, #fb923c, #f97316);
+  border-color: #f97316;
+  color: #0b0f14;
+  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.35);
+}
+.button.primary,
+.quote-submit {
+  background: linear-gradient(115deg, #fb923c, #f97316 55%, #ea580c);
+  color: #0b0f14;
+  box-shadow: 0 14px 36px rgba(249, 115, 22, 0.28);
+}
+.button.primary:hover,
+.quote-submit:hover {
+  box-shadow: 0 18px 46px rgba(249, 115, 22, 0.44);
+}
+:root[data-theme="light"] .nav-contact {
+  border-color: rgba(234, 88, 12, 0.38);
+  background: rgba(234, 88, 12, 0.08);
+  color: #142230;
+}
+:root[data-theme="light"] .nav-contact:hover {
+  background: linear-gradient(115deg, #f97316, #ea580c);
+  color: #ffffff;
+}
+
+/* Effets lumineux orange sur le fond du site (.ambient & CTA) */
+.ambient {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(249, 115, 22, 0.16), transparent 34%),
+    radial-gradient(circle at 86% 58%, rgba(249, 115, 22, 0.11), transparent 32%),
+    radial-gradient(circle at 48% 92%, rgba(107, 157, 207, 0.12), transparent 38%),
+    linear-gradient(180deg, #0b0f14, #0d1219 55%, #0b0f14);
+}
+.ambient i:nth-child(2),
+.ambient i:nth-child(5) {
+  border-color: rgba(249, 115, 22, 0.28);
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.1);
+}
+.ambient i:nth-child(2):after,
+.ambient i:nth-child(5):after {
+  border-color: rgba(251, 146, 60, 0.14);
+}
+:root[data-theme="light"] .ambient {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(234, 88, 12, 0.12), transparent 34%),
+    radial-gradient(circle at 84% 58%, rgba(249, 115, 22, 0.09), transparent 32%),
+    radial-gradient(circle at 50% 90%, rgba(62, 120, 181, 0.1), transparent 36%),
+    linear-gradient(180deg, #f7fafc, #edf3f7 55%, #f7fafc);
+}
+:root[data-theme="light"] .ambient i:nth-child(2),
+:root[data-theme="light"] .ambient i:nth-child(5) {
+  border-color: rgba(234, 88, 12, 0.25);
+}
+.hs-cta {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.22), transparent 62%),
+    var(--hs-card);
+}
