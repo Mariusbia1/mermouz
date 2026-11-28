@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const COLORS = [
-  "#34d399",
-  "#6ee7b7",
   "#6b9dcf",
   "#91b3d2",
   "#38bdf8",
   "#e8edf2",
-  "#10b981",
+  "#6ed79b",
   "#f3c969",
+  "#f472b6",
+  "#a78bfa",
+  "#fb923c",
 ];
 
 function createWave(width, height, count, mode = "burst") {
