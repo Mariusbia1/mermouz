@@ -81,7 +81,7 @@ export default function Seo() {
     const configuredOrigin = import.meta.env.VITE_SITE_URL?.replace(/\/$/, "");
     const origin = configuredOrigin || "https://mariusbiaou.vercel.app";
     const canonicalUrl = `${origin}${pathname === "/" ? "" : pathname}`;
-    const imageUrl = `${origin}/marius-navy-portrait-optimized.jpg`;
+    const imageUrl = `${origin}/favicon.svg`;
 
     document.title = metadata.title;
     setMeta('meta[name="description"]', {

@@ -942,7 +942,6 @@ textarea {
 .portrait-image {
   position: absolute;
   inset: 2% 0 0;
-  background-image: url("/marius-navy-portrait-optimized.jpg");
   background-size: contain;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -2096,7 +2095,6 @@ textarea {
 }
 .editorial-portrait .portrait-image {
   inset: 0;
-  background-image: url("/marius-navy-portrait-optimized.jpg");
   background-position: center bottom;
 }
 .editorial-actions {
@@ -3015,8 +3013,9 @@ textarea {
 .neo-portrait {
   position: absolute;
   inset: 0;
-  background: url("/marius-navy-portrait-optimized.jpg") center center/cover
-    no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
   z-index: 3;
   filter: saturate(0.88) contrast(1.02);
 }
@@ -3331,7 +3330,6 @@ textarea {
 .value-visual > .portrait-image {
   position: absolute;
   inset: 8% 1% 0;
-  background-image: url("/marius-navy-portrait-optimized.jpg");
   background-size: contain;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -4545,7 +4543,9 @@ textarea {
 .about-photo {
   position: absolute;
   inset: 0;
-  background: url("/marius-navy-portrait-optimized.jpg") center/cover no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   border: 1px solid rgba(138, 172, 200, 0.2);
   clip-path: polygon(0 0, 88% 0, 100% 9%, 100% 100%, 0 100%);
 }
@@ -4703,8 +4703,9 @@ textarea {
 .resume-portrait {
   height: 340px;
   margin-bottom: 3rem;
-  background: url("/marius-navy-portrait-optimized.jpg") center 22% / cover
-    no-repeat;
+  background-position: center 22%;
+  background-size: cover;
+  background-repeat: no-repeat;
   border: 1px solid var(--line);
 }
 .resume-sidebar section {
@@ -4990,7 +4991,9 @@ textarea {
 .career-photo {
   position: absolute;
   inset: 0;
-  background: url("/marius-navy-portrait-optimized.jpg") center/cover no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   border: 1px solid rgba(138, 172, 200, 0.2);
   clip-path: polygon(0 0, 88% 0, 100% 10%, 100% 100%, 10% 100%, 0 91%);
 }

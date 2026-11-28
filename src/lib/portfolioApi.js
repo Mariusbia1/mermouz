@@ -451,9 +451,10 @@ export async function getSiteContent() {
           ? "Marius BIAOU"
           : stored.profile?.fullName || defaultSiteContent.profile.fullName,
       photoUrl:
-        stored.profile?.photoUrl === "/marius-navy-portrait.png"
-          ? "/marius-navy-portrait-optimized.jpg"
-          : stored.profile?.photoUrl || defaultSiteContent.profile.photoUrl,
+        stored.profile?.photoUrl &&
+        !stored.profile.photoUrl.startsWith("/marius-")
+          ? stored.profile.photoUrl
+          : "",
     },
     social: { ...defaultSiteContent.social, ...stored.social },
     home: {

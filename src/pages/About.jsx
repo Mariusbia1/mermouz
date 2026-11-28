@@ -49,7 +49,11 @@ export default function About() {
         <div className="about-photo-wrap" data-aos="fade-left" data-aos-delay="120">
           <div
             className="about-photo"
-            style={{ backgroundImage: `url(${content.profile.photoUrl})` }}
+            style={
+              content.profile.photoUrl
+                ? { backgroundImage: `url(${content.profile.photoUrl})` }
+                : undefined
+            }
             role="img"
             aria-label="Portrait de BIAOU Marius"
           />

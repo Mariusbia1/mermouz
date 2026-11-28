@@ -65,7 +65,11 @@ export default function Home() {
           <div className="neo-card">
             <div
               className="neo-portrait"
-              style={{ backgroundImage: `url(${content.profile.photoUrl})` }}
+              style={
+                content.profile.photoUrl
+                  ? { backgroundImage: `url(${content.profile.photoUrl})` }
+                  : undefined
+              }
               role="img"
               aria-label="Portrait de BIAOU Marius"
             />

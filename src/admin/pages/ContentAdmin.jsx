@@ -141,9 +141,16 @@ export default function ContentAdmin() {
           </div>
           <div className="admin-form-fields two">
             <div className="admin-photo-editor">
-              <img src={content.profile.photoUrl} alt="Photo de profil" />
+              {content.profile.photoUrl ? (
+                <img src={content.profile.photoUrl} alt="Photo de profil" />
+              ) : (
+                <div className="admin-photo-placeholder">Aucune photo</div>
+              )}
               <label>
-                <ImagePlus /> Remplacer la photo
+                <ImagePlus />{" "}
+                {content.profile.photoUrl
+                  ? "Remplacer la photo"
+                  : "Ajouter une photo"}
                 <input type="file" accept="image/*" onChange={upload} />
               </label>
             </div>
