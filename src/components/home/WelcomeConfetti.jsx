@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const COLORS = [
-  "#e879f9",
-  "#e879f9",
+  "#00f5a0",
+  "#00f5a0",
   "#6b9dcf",
   "#91b3d2",
   "#38bdf8",
