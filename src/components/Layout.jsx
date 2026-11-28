@@ -252,6 +252,7 @@ export default function Layout() {
           </div>
           <small>
             <span>© 2026. Tous droits réservés</span>
+            <Link to="/mentions-legales">Mentions légales</Link>
             <Link to="/confidentialite">Confidentialité</Link>
           </small>
         </div>

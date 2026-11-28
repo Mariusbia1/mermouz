@@ -39,6 +39,11 @@ const pages = {
     description:
       "Découvrez comment les informations transmises sur le portfolio de Marius BIAOU sont collectées, utilisées, protégées et supprimées.",
   },
+  "/mentions-legales": {
+    title: "Mentions légales | Marius BIAOU",
+    description:
+      "Mentions légales du portfolio de Marius BIAOU : éditeur du site, hébergement, propriété intellectuelle et responsabilité.",
+  },
 };
 
 function setMeta(selector, attributes) {

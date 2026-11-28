@@ -44,6 +44,7 @@ const PAGE_LABELS = {
   "/cv": "CV",
   "/contact": "Contact",
   "/confidentialite": "Confidentialité",
+  "/mentions-legales": "Mentions légales",
 };
 
 function shortVisitor(id) {
