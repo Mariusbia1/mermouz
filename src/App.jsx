@@ -12,6 +12,7 @@ const Works = lazy(() => import("./pages/Works"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Resume = lazy(() => import("./pages/Resume"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Legal = lazy(() => import("./pages/Legal"));
 const AdminGuard = lazy(() => import("./admin/AdminGuard"));
 const AdminLayout = lazy(() => import("./admin/AdminLayout"));
 const AdminLogin = lazy(() => import("./admin/AdminLogin"));
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/cv" element={<Resume />} />
             <Route path="/confidentialite" element={<Privacy />} />
+            <Route path="/mentions-legales" element={<Legal />} />
           </Route>
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route element={<AdminGuard />}>
