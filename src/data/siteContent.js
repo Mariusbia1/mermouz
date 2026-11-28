@@ -5,7 +5,7 @@ export const defaultSiteContent = {
     job: "Développeur web chez OLRAF SARL et freelance",
     email: "mariusbiaou75@gmail.com",
     whatsapp: "+229 01 00 00 00 00",
-    photoUrl: "/marius-navy-portrait-optimized.jpg",
+    photoUrl: "",
   },
   social: {
     github: "https://github.com/Mariusbia1",
