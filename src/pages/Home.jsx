@@ -31,9 +31,6 @@ export default function Home() {
       <WelcomeConfetti />
       <section className="home-hero neo-hero">
         <div className="neo-copy">
-          <div className="neo-intro">
-            <span>Disponible pour de nouveaux projets</span>
-          </div>
           <p className="neo-name">{content.profile.fullName.toUpperCase()}</p>
           <h1>
             {content.home.titleLine1}
