@@ -68,11 +68,6 @@ export default function About() {
               />
             )}
           </div>
-          <div className="about-photo-caption">
-            <span>
-              <strong>+2 ans</strong> à apprendre, créer et progresser
-            </span>
-          </div>
         </div>
       </section>
 

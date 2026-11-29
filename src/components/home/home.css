@@ -22,7 +22,8 @@
 }
 
 .hs-section {
-  width: 78%;
+  width: 90%;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 7rem 0;
   border-top: 1px solid var(--line);
