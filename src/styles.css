@@ -8947,3 +8947,298 @@ textarea {
   background: rgba(255, 255, 255, 0.85);
   color: #2c3e4e;
 }
+
+/* =========================================================
+   Scène studio innovante derrière le portrait (jamais rogné)
+   ========================================================= */
+.neo-visual:before {
+  clip-path: none;
+  border-radius: 22px;
+  border-color: rgba(107, 157, 207, 0.22);
+}
+.neo-card.neo-stage {
+  clip-path: none;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(28, 52, 78, 0.9), rgba(9, 15, 23, 0.98));
+  border: 1px solid rgba(158, 196, 232, 0.24);
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s;
+}
+.neo-card.neo-stage:hover {
+  transform: translateY(-4px);
+  border-color: rgba(107, 157, 207, 0.5);
+}
+.neo-card.neo-stage:before,
+.neo-card.neo-stage:after {
+  display: none;
+}
+.neo-stage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.neo-stage-aurora {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(107, 157, 207, 0.38), transparent 46%),
+    radial-gradient(circle at 25% 75%, rgba(74, 122, 181, 0.28), transparent 48%),
+    radial-gradient(circle at 80% 20%, rgba(150, 200, 245, 0.22), transparent 42%);
+  filter: blur(22px);
+  animation: stageAurora 10s ease-in-out infinite alternate;
+}
+.neo-stage-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(145, 185, 224, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145, 185, 224, 0.12) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 48%, #000 30%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 30%, transparent 82%);
+}
+.neo-stage-rings {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 84%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.neo-stage-rings i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(145, 185, 224, 0.22);
+  animation: stageOrbit 26s linear infinite;
+}
+.neo-stage-rings i:before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #9ac5ee;
+  box-shadow: 0 0 14px rgba(154, 197, 238, 0.9);
+}
+.neo-stage-rings i:nth-child(2) {
+  inset: 16%;
+  border-style: solid;
+  border-color: rgba(107, 157, 207, 0.24);
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+.neo-stage-rings i:nth-child(2):before {
+  width: 5px;
+  height: 5px;
+  top: auto;
+  bottom: -3px;
+  background: #6ed79b;
+  box-shadow: 0 0 12px rgba(110, 215, 155, 0.85);
+}
+.neo-stage-rings i:nth-child(3) {
+  inset: 32%;
+  border-style: solid;
+  border-color: rgba(200, 224, 246, 0.14);
+  background: radial-gradient(circle, rgba(107, 157, 207, 0.18), transparent 70%);
+  animation: stagePulse 5.5s ease-in-out infinite;
+}
+.neo-stage-rings i:nth-child(3):before {
+  display: none;
+}
+.neo-stage-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(154, 197, 238, 0.5);
+  border-style: solid;
+  border-width: 0;
+}
+.neo-stage-corner.tl {
+  top: 14px;
+  left: 14px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.neo-stage-corner.tr {
+  top: 14px;
+  right: 14px;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.neo-stage-corner.bl {
+  bottom: 14px;
+  left: 14px;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.neo-stage-corner.br {
+  bottom: 14px;
+  right: 14px;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.neo-card.neo-stage .neo-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  filter: none;
+}
+.neo-card.neo-stage .neo-portrait:after {
+  display: none;
+}
+.neo-portrait-img,
+.about-photo-img {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.about-photo.neo-stage {
+  clip-path: none;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(28, 52, 78, 0.9), rgba(9, 15, 23, 0.98));
+  border: 1px solid rgba(158, 196, 232, 0.24);
+}
+:root[data-theme="light"] .neo-card.neo-stage,
+:root[data-theme="light"] .about-photo.neo-stage {
+  background:
+    radial-gradient(circle at 50% 35%, #ffffff 0%, #e4eef7 65%, #d6e4f1 100%);
+  border-color: rgba(40, 93, 148, 0.22);
+  box-shadow:
+    0 28px 70px rgba(24, 52, 78, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+:root[data-theme="light"] .neo-stage-aurora {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(62, 120, 181, 0.24), transparent 48%),
+    radial-gradient(circle at 25% 75%, rgba(40, 93, 148, 0.16), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(107, 157, 207, 0.22), transparent 42%);
+}
+:root[data-theme="light"] .neo-stage-rings i {
+  border-color: rgba(40, 93, 148, 0.22);
+}
+:root[data-theme="light"] .neo-stage-corner {
+  border-color: rgba(40, 93, 148, 0.45);
+}
+.admin-photo-placeholder {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: #7c8b99;
+  font-size: 0.72rem;
+  text-align: center;
+}
+@keyframes stageAurora {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+}
+@keyframes stageOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes stagePulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neo-stage-aurora,
+  .neo-stage-rings i {
+    animation: none;
+  }
+}
+
+.about-photo-wrap:before {
+  border-radius: 20px;
+}
+
+@media (max-width: 980px) {
+  .about-photo-wrap {
+    width: min(100%, 420px);
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+  }
+  .about-photo-wrap:before {
+    display: none;
+  }
+  .about-photo-caption {
+    left: 12px;
+    right: auto;
+    bottom: 12px;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .neo-visual {
+    height: auto;
+    min-height: 0;
+    padding: 0.5rem 0 1.25rem;
+  }
+  .neo-visual:before {
+    display: none;
+  }
+  .neo-card.neo-stage {
+    width: min(100%, 400px);
+    height: auto;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    border-radius: 20px;
+  }
+  .neo-badge {
+    left: 12px;
+    bottom: 28px;
+    padding: 0.72rem 0.95rem;
+    border-radius: 12px;
+  }
+  .neo-badge strong {
+    font-size: 1.55rem;
+  }
+  .neo-stage-rings {
+    width: 88%;
+  }
+  .neo-stage-corner {
+    width: 12px;
+    height: 12px;
+  }
+}

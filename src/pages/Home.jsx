@@ -62,17 +62,32 @@ export default function Home() {
           </div>
         </div>
         <div className="neo-visual">
-          <div className="neo-card">
-            <div
-              className="neo-portrait"
-              style={
-                content.profile.photoUrl
-                  ? { backgroundImage: `url(${content.profile.photoUrl})` }
-                  : undefined
-              }
-              role="img"
-              aria-label="Portrait de BIAOU Marius"
-            />
+          <div className="neo-card neo-stage">
+            <div className="neo-stage-bg" aria-hidden="true">
+              <div className="neo-stage-aurora" />
+              <div className="neo-stage-grid" />
+              <div className="neo-stage-rings">
+                <i />
+                <i />
+                <i />
+              </div>
+              <span className="neo-stage-corner tl" />
+              <span className="neo-stage-corner tr" />
+              <span className="neo-stage-corner bl" />
+              <span className="neo-stage-corner br" />
+            </div>
+            <div className="neo-portrait">
+              {content.profile.photoUrl && (
+                <img
+                  className="neo-portrait-img"
+                  src={content.profile.photoUrl}
+                  alt={`Portrait de ${content.profile.fullName}`}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="sync"
+                />
+              )}
+            </div>
           </div>
           <div className="neo-badge">
             <strong>+2</strong>
