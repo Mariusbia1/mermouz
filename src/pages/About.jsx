@@ -47,16 +47,27 @@ export default function About() {
         </div>
 
         <div className="about-photo-wrap" data-aos="fade-left" data-aos-delay="120">
-          <div
-            className="about-photo"
-            style={
-              content.profile.photoUrl
-                ? { backgroundImage: `url(${content.profile.photoUrl})` }
-                : undefined
-            }
-            role="img"
-            aria-label="Portrait de BIAOU Marius"
-          />
+          <div className="about-photo neo-stage">
+            <div className="neo-stage-bg" aria-hidden="true">
+              <div className="neo-stage-aurora" />
+              <div className="neo-stage-grid" />
+              <div className="neo-stage-rings">
+                <i />
+                <i />
+                <i />
+              </div>
+            </div>
+            {content.profile.photoUrl && (
+              <img
+                className="about-photo-img"
+                src={content.profile.photoUrl}
+                alt={`Portrait de ${content.profile.fullName}`}
+                fetchPriority="high"
+                loading="eager"
+                decoding="sync"
+              />
+            )}
+          </div>
           <div className="about-photo-caption">
             <span>
               <strong>+2 ans</strong> à apprendre, créer et progresser
