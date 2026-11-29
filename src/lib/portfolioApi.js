@@ -231,25 +231,32 @@ export async function resetVisitorActivity() {
   return nextArchive;
 }
 
-export async function getVisitorActivity({ limit = 300 } = {}) {
-  const [visitsResult, eventsResult, archive] = await Promise.all([
-    supabase
-      .from("website_visits")
-      .select("*")
-      .order("visited_at", { ascending: false })
-      .limit(limit),
-    supabase
-      .from("visitor_events")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(limit),
-    getAnalyticsArchive(),
-  ]);
+export async function getVisitorActivity({ limit = 1000 } = {}) {
+  const [visitsResult, eventsResult, contactsResult, archive] =
+    await Promise.all([
+      supabase
+        .from("website_visits")
+        .select("*")
+        .order("visited_at", { ascending: false })
+        .limit(limit),
+      supabase
+        .from("visitor_events")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(limit),
+      supabase
+        .from("contact_requests")
+        .select("id, created_at, service_slug, status")
+        .order("created_at", { ascending: false })
+        .limit(limit),
+      getAnalyticsArchive(),
+    ]);
 
   if (visitsResult.error) throw visitsResult.error;
   return {
     visits: visitsResult.data || [],
     events: eventsResult.error ? [] : eventsResult.data || [],
+    contacts: contactsResult.error ? [] : contactsResult.data || [],
     eventsTableMissing: Boolean(eventsResult.error),
     archive,
   };

@@ -9302,3 +9302,252 @@ textarea {
     margin-top: 1.6rem;
   }
 }
+
+/* =========================================================
+   Admin : Graphes analytiques façon ComeUp (Impressions, Clics, Contacts)
+   ========================================================= */
+.admin-analytics-wrap {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.admin-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.admin-chart-head > div > span {
+  display: block;
+  color: var(--blue);
+  font: 500 0.58rem "Chillax", sans-serif;
+  letter-spacing: 0.14em;
+}
+.admin-chart-head h2 {
+  margin: 0.35rem 0 0;
+  font: 500 1.2rem "Chillax", sans-serif;
+}
+.admin-period-switch {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.admin-period-switch button {
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #8b9aa8;
+  font: 500 0.72rem "Chillax", sans-serif;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.admin-period-switch button.active {
+  background: rgba(107, 157, 207, 0.2);
+  color: var(--white);
+}
+.admin-comeup-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+.admin-comeup-kpi {
+  padding: 1.1rem 1.2rem;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.admin-comeup-kpi:hover {
+  transform: translateY(-2px);
+}
+.admin-comeup-kpi .kpi-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 500 0.72rem "Chillax", sans-serif;
+  color: #96a5b4;
+}
+.admin-comeup-kpi .kpi-head svg {
+  width: 16px;
+  height: 16px;
+}
+.admin-comeup-kpi strong {
+  display: block;
+  margin: 0.65rem 0 0.25rem;
+  font: 600 1.85rem / 1 "Chillax", sans-serif;
+  letter-spacing: -0.04em;
+}
+.admin-comeup-kpi small {
+  color: #7c8b99;
+  font-size: 0.74rem;
+}
+.admin-comeup-kpi.tone-blue .kpi-head svg {
+  color: #6b9dcf;
+}
+.admin-comeup-kpi.tone-gold .kpi-head svg {
+  color: #f3c969;
+}
+.admin-comeup-kpi.tone-green .kpi-head svg {
+  color: #6ed79b;
+}
+.admin-comeup-kpi.tone-blue.selected {
+  border-color: #6b9dcf;
+  background: rgba(107, 157, 207, 0.12);
+}
+.admin-comeup-kpi.tone-gold.selected {
+  border-color: #f3c969;
+  background: rgba(243, 201, 105, 0.1);
+}
+.admin-comeup-kpi.tone-green.selected {
+  border-color: #6ed79b;
+  background: rgba(110, 215, 155, 0.1);
+}
+.admin-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.admin-chart-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: #8b9aa8;
+  font: 500 0.68rem "Chillax", sans-serif;
+  cursor: pointer;
+}
+.admin-chart-legend button.active {
+  border-color: var(--blue);
+  background: rgba(107, 157, 207, 0.14);
+  color: var(--white);
+}
+.admin-chart-legend i,
+.admin-chart-tooltip i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.admin-svg-chart {
+  position: relative;
+  width: 100%;
+}
+.admin-svg-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chart-grid-line {
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+}
+.chart-crosshair {
+  stroke: rgba(154, 197, 238, 0.45);
+  stroke-dasharray: 3 3;
+}
+.chart-axis-text {
+  fill: #758594;
+  font: 400 11px "Chillax", sans-serif;
+}
+.admin-chart-tooltip {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(107, 157, 207, 0.32);
+  border-radius: 10px;
+  background: rgba(11, 17, 25, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.74rem;
+  pointer-events: none;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+.admin-chart-tooltip strong {
+  color: var(--white);
+  font: 600 0.78rem "Chillax", sans-serif;
+  margin-bottom: 0.15rem;
+}
+.admin-chart-tooltip span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #9fb0bf;
+}
+.admin-chart-tooltip b {
+  color: var(--white);
+  margin-left: auto;
+}
+.admin-analytics-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.admin-panel-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--blue);
+}
+.admin-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.admin-funnel-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+  font-size: 0.84rem;
+}
+.admin-funnel-top span {
+  color: #a6b5c3;
+}
+.admin-funnel-top strong {
+  font: 600 0.9rem "Chillax", sans-serif;
+}
+.admin-funnel-top small {
+  color: #7c8b99;
+  font-weight: 400;
+}
+.admin-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.admin-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:root[data-theme="light"] .admin-chart-tooltip {
+  background: rgba(255, 255, 255, 0.96);
+  color: #142230;
+}
+:root[data-theme="light"] .admin-bar-track {
+  background: rgba(23, 48, 69, 0.08);
+}
+@media (max-width: 820px) {
+  .admin-comeup-kpis,
+  .admin-analytics-subgrid {
+    grid-template-columns: 1fr;
+  }
+}
