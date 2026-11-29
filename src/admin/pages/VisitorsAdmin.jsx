@@ -22,6 +22,7 @@ import {
   getVisitorActivity,
   resetVisitorActivity,
 } from "../../lib/portfolioApi";
+import AnalyticsCharts from "../components/AnalyticsCharts";
 
 const EVENT_META = {
   page_view: { label: "Page consultée", icon: Eye, tone: "blue" },
@@ -79,6 +80,7 @@ function DeviceIcon({ type }) {
 export default function VisitorsAdmin() {
   const [visits, setVisits] = useState([]);
   const [events, setEvents] = useState([]);
+  const [contacts, setContacts] = useState([]);
   const [archive, setArchive] = useState({
     archived_visitors: 0,
     archived_visits: 0,
@@ -96,9 +98,10 @@ export default function VisitorsAdmin() {
     setLoading(true);
     setError("");
     try {
-      const data = await getVisitorActivity({ limit: 400 });
+      const data = await getVisitorActivity({ limit: 1000 });
       setVisits(data.visits);
       setEvents(data.events);
+      setContacts(data.contacts || []);
       setArchive(data.archive);
       setEventsTableMissing(data.eventsTableMissing);
     } catch (requestError) {
@@ -340,6 +343,12 @@ export default function VisitorsAdmin() {
           </small>
         </article>
       </section>
+
+      <AnalyticsCharts
+        visits={visits}
+        events={events}
+        contacts={contacts}
+      />
 
       <section className="admin-visitors-layout">
         <div className="admin-panel">
