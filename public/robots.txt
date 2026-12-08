@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://mariusbiaou.vercel.app/sitemap.xml
+Sitemap: https://mariusbiaou.com/sitemap.xml
