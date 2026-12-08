@@ -79,7 +79,7 @@ export default function Seo() {
         }
       : pages[pathname] || pages["/"];
     const configuredOrigin = import.meta.env.VITE_SITE_URL?.replace(/\/$/, "");
-    const origin = configuredOrigin || "https://mariusbiaou.vercel.app";
+    const origin = configuredOrigin || "https://www.mariusbiaou.com";
     const canonicalUrl = `${origin}${pathname === "/" ? "" : pathname}`;
     const imageUrl = `${origin}/favicon.svg`;
 

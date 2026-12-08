@@ -11,7 +11,7 @@
           "value": "mariusbiaou.vercel.app"
         }
       ],
-      "destination": "https://mariusbiaou.com/$1",
+      "destination": "https://www.mariusbiaou.com/$1",
       "permanent": true
     }
   ],
