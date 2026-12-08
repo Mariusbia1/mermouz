@@ -1,50 +1,12 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-
-const defaultDescription =
-  "Marius BIAOU crée des sites web et des solutions numériques pour les entreprises et entrepreneurs : sites internet, boutiques en ligne et développement web.";
-
-const pages = {
-  "/": {
-    title: "Création de site web | Marius BIAOU",
-    description: defaultDescription,
-  },
-  "/about": {
-    title: "À propos de Marius BIAOU | Développeur web",
-    description:
-      "Découvrez Marius BIAOU, développeur web : son parcours, sa passion, sa vision et sa méthode pour créer des sites internet utiles.",
-  },
-  "/services": {
-    title: "Création de site internet et développement web | Services",
-    description:
-      "Création de sites web, sites WordPress et Wix, boutiques Shopify, tunnels de vente, solutions sur mesure et optimisation SEO.",
-  },
-  "/works": {
-    title: "Projets de création de sites web | Marius BIAOU",
-    description:
-      "Découvrez les sites internet, applications web, boutiques en ligne et solutions numériques réalisés par Marius BIAOU pour ses clients.",
-  },
-  "/cv": {
-    title: "CV de Marius BIAOU | Développeur web",
-    description:
-      "Parcours, expériences et compétences de Marius BIAOU en développement web, React, JavaScript, PHP, Laravel, WordPress et création de sites internet.",
-  },
-  "/contact": {
-    title: "Demander un devis pour un site web | Marius BIAOU",
-    description:
-      "Présentez votre projet de site internet, boutique en ligne ou solution numérique et demandez un devis à Marius BIAOU, développeur web.",
-  },
-  "/confidentialite": {
-    title: "Politique de confidentialité | Marius BIAOU",
-    description:
-      "Découvrez comment les informations transmises sur le portfolio de Marius BIAOU sont collectées, utilisées, protégées et supprimées.",
-  },
-  "/mentions-legales": {
-    title: "Mentions légales | Marius BIAOU",
-    description:
-      "Mentions légales du portfolio de Marius BIAOU : éditeur du site, hébergement, propriété intellectuelle et responsabilité.",
-  },
-};
+import {
+  OG_IMAGE_ALT,
+  SITE_NAME,
+  SITE_ORIGIN,
+  buildJsonLd,
+  getRouteSeo,
+} from "../data/seoRoutes";
 
 function setMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
@@ -70,32 +32,38 @@ export default function Seo() {
       return;
     }
 
-    const isService = pathname.startsWith("/services/");
-    const metadata = isService
-      ? {
-          title: "Service de création de site web | Marius BIAOU",
-          description:
-            "Découvrez ce service de création de site internet et demandez un devis adapté à votre activité auprès de Marius BIAOU, développeur web.",
-        }
-      : pages[pathname] || pages["/"];
     const configuredOrigin = import.meta.env.VITE_SITE_URL?.replace(/\/$/, "");
-    const origin = configuredOrigin || "https://www.mariusbiaou.com";
-    const canonicalUrl = `${origin}${pathname === "/" ? "" : pathname}`;
-    const imageUrl = `${origin}/favicon.svg`;
+    const origin = configuredOrigin || SITE_ORIGIN;
+    const metadata = getRouteSeo(pathname);
+    const canonicalUrl = `${origin}${metadata.path === "/" ? "" : metadata.path}`;
+    const imageUrl = `${origin}/og-image.png`;
 
     document.title = metadata.title;
+
     setMeta('meta[name="description"]', {
       name: "description",
       content: metadata.description,
     });
     setMeta('meta[name="keywords"]', {
       name: "keywords",
-      content:
-        "création site web, création site internet, développeur web, développement web, boutique en ligne, WordPress, Shopify, Wix, tunnel de vente, référencement SEO",
+      content: metadata.keywords,
     });
     setMeta('meta[name="robots"]', {
       name: "robots",
       content: "index, follow, max-image-preview:large",
+    });
+
+    setMeta('meta[property="og:type"]', {
+      property: "og:type",
+      content: "website",
+    });
+    setMeta('meta[property="og:locale"]', {
+      property: "og:locale",
+      content: "fr_FR",
+    });
+    setMeta('meta[property="og:site_name"]', {
+      property: "og:site_name",
+      content: SITE_NAME,
     });
     setMeta('meta[property="og:title"]', {
       property: "og:title",
@@ -105,10 +73,6 @@ export default function Seo() {
       property: "og:description",
       content: metadata.description,
     });
-    setMeta('meta[property="og:type"]', {
-      property: "og:type",
-      content: "website",
-    });
     setMeta('meta[property="og:url"]', {
       property: "og:url",
       content: canonicalUrl,
@@ -117,9 +81,34 @@ export default function Seo() {
       property: "og:image",
       content: imageUrl,
     });
+    setMeta('meta[property="og:image:width"]', {
+      property: "og:image:width",
+      content: "1200",
+    });
+    setMeta('meta[property="og:image:height"]', {
+      property: "og:image:height",
+      content: "630",
+    });
+    setMeta('meta[property="og:image:alt"]', {
+      property: "og:image:alt",
+      content: OG_IMAGE_ALT,
+    });
+
     setMeta('meta[name="twitter:card"]', {
       name: "twitter:card",
       content: "summary_large_image",
+    });
+    setMeta('meta[name="twitter:title"]', {
+      name: "twitter:title",
+      content: metadata.title,
+    });
+    setMeta('meta[name="twitter:description"]', {
+      name: "twitter:description",
+      content: metadata.description,
+    });
+    setMeta('meta[name="twitter:image"]', {
+      name: "twitter:image",
+      content: imageUrl,
     });
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
@@ -137,28 +126,7 @@ export default function Seo() {
       structuredData.id = "portfolio-schema";
       document.head.appendChild(structuredData);
     }
-    structuredData.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: "Marius BIAOU",
-      url: origin,
-      image: imageUrl,
-      description: defaultDescription,
-      founder: {
-        "@type": "Person",
-        name: "Marius BIAOU",
-        jobTitle: "Développeur web",
-      },
-      knowsAbout: [
-        "Création de site web",
-        "Création de site internet",
-        "Développement web",
-        "Boutique en ligne",
-        "WordPress",
-        "Shopify",
-        "Référencement SEO",
-      ],
-    });
+    structuredData.textContent = JSON.stringify(buildJsonLd(pathname, origin));
   }, [pathname]);
 
   return null;
